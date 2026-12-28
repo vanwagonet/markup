@@ -102,7 +102,7 @@ extension Element: SelectContent where Tag: SelectTagName {}
 extension Either: SelectContent where True: SelectContent, False: SelectContent {}
 extension Empty: SelectContent {}
 extension Optional: SelectContent where Wrapped: SelectContent {}
-extension Pair: SelectContent where First: SelectContent, Second: SelectContent {}
+extension MarkupTuple: SelectContent where repeat each Element: SelectContent {}
 extension VoidElement: SelectContent where Tag: SelectTagName {}
 
 extension Tags.hr: SelectTagName {}

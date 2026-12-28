@@ -57,5 +57,5 @@ extension Element: StopContent where Tag: StopContentTagName {}
 extension Either: StopContent where True: StopContent, False: StopContent {}
 extension Empty: StopContent {}
 extension Optional: StopContent where Wrapped: StopContent {}
-extension Pair: StopContent where First: StopContent, Second: StopContent {}
+extension MarkupTuple: StopContent where repeat each Element: StopContent {}
 extension VoidElement: StopContent where Tag: StopContentTagName {}

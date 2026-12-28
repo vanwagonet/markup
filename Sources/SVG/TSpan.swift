@@ -54,7 +54,7 @@ extension Element: TSpanContent where Tag: TSpanContentTagName {}
 extension Either: TSpanContent where True: TSpanContent, False: TSpanContent {}
 extension Empty: TSpanContent {}
 extension Optional: TSpanContent where Wrapped: TSpanContent {}
-extension Pair: TSpanContent where First: TSpanContent, Second: TSpanContent {}
+extension MarkupTuple: TSpanContent where repeat each Element: TSpanContent {}
 extension Text: TSpanContent {}
 extension VoidElement: TSpanContent where Tag: TSpanContentTagName {}
 

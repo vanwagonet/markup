@@ -9,6 +9,6 @@ extension Element: SVGContent where Tag: SVGTagName {}
 extension Either: SVGContent where True: SVGContent, False: SVGContent {}
 extension Empty: SVGContent {}
 extension Optional: SVGContent where Wrapped: SVGContent {}
-extension Pair: SVGContent where First: SVGContent, Second: SVGContent {}
+extension MarkupTuple: SVGContent where repeat each Element: SVGContent {}
 extension Text: SVGContent {}
 extension VoidElement: SVGContent where Tag: SVGTagName {}

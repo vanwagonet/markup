@@ -5,7 +5,7 @@ public enum Either<True: Markup, False: Markup>: Markup {
     case second(False)
 
     @inlinable
-    public func render(to renderer: any MarkupRenderer) {
+    public func render(to renderer: some MarkupRenderer) {
         switch self {
         case let .first(markup):
             markup.render(to: renderer)

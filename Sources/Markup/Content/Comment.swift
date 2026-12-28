@@ -12,7 +12,7 @@ public struct Comment: Equatable, Markup {
         self.string = comment
     }
 
-    public func render(to renderer: any MarkupRenderer) {
+    public func render(to renderer: some MarkupRenderer) {
         renderer.renderStaticString("<!--")
         let utf8 = string.utf8
         var start = utf8.startIndex

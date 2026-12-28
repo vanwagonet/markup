@@ -1,15 +1,14 @@
 import Markup
 
-/// `<html>`: The HTML Document / Root element
+/// `<svg>`: Scalable Vector Graphics
 ///
-/// The `<html>` HTML element represents the root (top-level element) of an HTML document, so it is also referred to as the root element.
-/// All other elements must be descendants of this element.
+/// The `<svg>` SVG element is a container that defines a new coordinate system and viewport. It is used as the outermost element of SVG documents, but it can also be used to embed an SVG fragment inside an SVG or HTML document.
 ///
-/// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/html)
-public struct HTML<Children: HTMLContent>: Markup {
+/// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/svg)
+public struct SVGElement<Children: SVGContent>: Markup {
     public typealias Attribute = MarkupAttribute<Tag>
     public typealias Content = Never
-    public typealias Tag = Tags.html
+    public typealias Tag = Tags.svg
 
     /// An array of all the attributes of this element.
     public let attributes: [Attribute]
@@ -37,19 +36,18 @@ public struct HTML<Children: HTMLContent>: Markup {
     }
 
     @inlinable
-    public func render(to renderer: MarkupRenderer) {
+    public func render(to renderer: some MarkupRenderer) {
         let context = renderer.context
-        renderer.context.isXML = attributes.contains { $0.name == "xmlns" }
-        renderer.renderStaticString("<!DOCTYPE html>")
-        Tags.html.renderStart(to: renderer, attributes: attributes, selfClose: false)
+        renderer.context.isXML = true
+        Tags.svg.renderStart(to: renderer, attributes: attributes, selfClose: false)
         children().render(to: renderer)
-        Tags.html.renderEnd(to: renderer)
+        Tags.svg.renderEnd(to: renderer)
         renderer.context = context
     }
 }
 
-extension HTML: Equatable where Children: Equatable {
-    public static func == (lhs: HTML<Children>, rhs: HTML<Children>) -> Bool {
+extension SVGElement: Equatable where Children: Equatable {
+    public static func == (lhs: SVGElement<Children>, rhs: SVGElement<Children>) -> Bool {
         lhs.attributes == rhs.attributes && lhs.children() == rhs.children()
     }
 }
@@ -57,25 +55,22 @@ extension HTML: Equatable where Children: Equatable {
 /// A namespace for holding `TagName` declarations, to keep them from adding noise, or conflicting with element aliases.
 public enum Tags {}
 
-extension Tags { public enum html: HTMLTagName { public static let name = "html" } }
+extension Tags { public enum svg: SVGTagName { public static let name = "svg" } }
 
-public extension Attribute<Tags.html> {
+public extension Attribute<Tags.svg> {
     /// Specifies the XML Namespace of the document.
     ///
     /// - Parameters:
     ///   - namespace: The XML Namespace to use.
     ///
-    /// Default value is "http://www.w3.org/1999/xhtml".
-    /// This is required in documents parsed with XML parsers, and optional in text/html documents.
-    ///
-    /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/html#xmlns)
-    @inlinable static func xmlns(_ namespace: HTMLNamespace) -> Self {
+    /// Default value is "http://www.w3.org/2000/svg".
+    @inlinable static func xmlns(_ namespace: SVGNamespace) -> Self {
         Self("xmlns", value: Text(verbatim: namespace.rawValue))
     }
 }
 
-/// Specifies the XML Namespaces for an HTML document.
-public enum HTMLNamespace: String {
-    /// The XML Namespace for an XHTML document.
-    case xhtml = "http://www.w3.org/1999/xhtml"
+/// Specifies the XML Namespaces for a SVG document.
+public enum SVGNamespace: String {
+    /// The XML Namespace for a SVG document.
+    case svg = "http://www.w3.org/2000/svg"
 }

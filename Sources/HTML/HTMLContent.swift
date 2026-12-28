@@ -8,8 +8,8 @@ extension Comment: HTMLContent {}
 extension Element: HTMLContent where Tag: HTMLTagName {}
 extension Either: HTMLContent where True: HTMLContent, False: HTMLContent {}
 extension Empty: HTMLContent {}
+extension MarkupTuple: HTMLContent where repeat each Element: HTMLContent {}
 extension Optional: HTMLContent where Wrapped: HTMLContent {}
-extension Pair: HTMLContent where First: HTMLContent, Second: HTMLContent {}
 extension Text: HTMLContent {}
 extension VoidElement: HTMLContent where Tag: HTMLTagName {}
 

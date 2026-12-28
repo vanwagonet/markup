@@ -28,7 +28,7 @@ struct MarkupBuilderTests {
                 TestEl(.init("1"))
                 TestEl(.init("2"))
             }
-            == Pair(first: TestEl(.init("1")), second: TestEl(.init("2")))
+            == MarkupTuple(elements: (TestEl(.init("1")), TestEl(.init("2"))))
         )
     }
 
@@ -39,7 +39,7 @@ struct MarkupBuilderTests {
                 TestEl(.init("2"))
                 TestEl(.init("3"))
             }
-            == Pair(first: Pair(first: TestEl(.init("1")), second: TestEl(.init("2"))), second: TestEl(.init("3")))
+            == MarkupTuple(elements: (TestEl(.init("1")), TestEl(.init("2")), TestEl(.init("3"))))
         )
     }
 

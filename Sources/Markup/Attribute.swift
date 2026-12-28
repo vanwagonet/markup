@@ -18,7 +18,7 @@ public struct Attribute<Tag: TagName>: Equatable {
         self.value = value
     }
 
-    public func render(to renderer: MarkupRenderer) {
+    public func render(to renderer: some MarkupRenderer) {
         renderer.render(name)
         guard let value else { return }
         renderer.renderUTF8CodeUnit(61) // =
@@ -62,7 +62,7 @@ public typealias MarkupAttribute = Attribute
 
 extension Array {
     @inlinable
-    public func render<Tag>(to renderer: MarkupRenderer) where Element == Attribute<Tag> {
+    public func render<Tag>(to renderer: some MarkupRenderer) where Element == Attribute<Tag> {
         // Update context.lang before encoding attributes since they can also be localized for this language.
         if let lang = last(where: { $0.name == "lang" })?.value {
             renderer.context.lang = lang.string(for: renderer.context.lang)

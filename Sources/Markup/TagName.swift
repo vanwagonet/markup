@@ -5,7 +5,7 @@ public protocol TagName {
 
 public extension TagName {
     @inlinable
-    static func renderStart(to renderer: any MarkupRenderer, attributes: [Attribute<Self>], selfClose: Bool) {
+    static func renderStart(to renderer: some MarkupRenderer, attributes: [Attribute<Self>], selfClose: Bool) {
         renderer.renderUTF8CodeUnit(60) // <
         renderer.render(name)
         attributes.render(to: renderer)
@@ -17,7 +17,7 @@ public extension TagName {
     }
 
     @inlinable
-    static func renderEnd(to renderer: any MarkupRenderer) {
+    static func renderEnd(to renderer: some MarkupRenderer) {
         renderer.renderUTF8CodeUnit(60) // <
         renderer.renderUTF8CodeUnit(47) // /
         renderer.render(name)

@@ -36,7 +36,7 @@ extension Element: OptGroupContent where Tag: OptGroupTagName {}
 extension Either: OptGroupContent where True: OptGroupContent, False: OptGroupContent {}
 extension Empty: OptGroupContent {}
 extension Optional: OptGroupContent where Wrapped: OptGroupContent {}
-extension Pair: OptGroupContent where First: OptGroupContent, Second: OptGroupContent {}
+extension MarkupTuple: OptGroupContent where repeat each Element: OptGroupContent {}
 extension VoidElement: OptGroupContent where Tag: OptGroupTagName {}
 
 extension Tags.option: OptGroupTagName {}

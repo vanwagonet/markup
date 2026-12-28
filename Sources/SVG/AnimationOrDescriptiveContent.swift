@@ -21,5 +21,5 @@ extension Element: AnimationOrDescriptiveContent where Tag: AnimationOrDescripti
 extension Either: AnimationOrDescriptiveContent where True: AnimationOrDescriptiveContent, False: AnimationOrDescriptiveContent {}
 extension Empty: AnimationOrDescriptiveContent {}
 extension Optional: AnimationOrDescriptiveContent where Wrapped: AnimationOrDescriptiveContent {}
-extension Pair: AnimationOrDescriptiveContent where First: AnimationOrDescriptiveContent, Second: AnimationOrDescriptiveContent {}
+extension MarkupTuple: AnimationOrDescriptiveContent where repeat each Element: AnimationOrDescriptiveContent {}
 extension VoidElement: AnimationOrDescriptiveContent where Tag: AnimationOrDescriptiveContentTagName {}

@@ -4,7 +4,7 @@ public protocol Markup {
 
     @MarkupBuilder var markup: Content { get }
 
-    func render(to renderer: any MarkupRenderer)
+    func render(to renderer: some MarkupRenderer)
 }
 
 extension Never: Markup {
@@ -13,19 +13,19 @@ extension Never: Markup {
 
 public extension Markup where Content == Never {
     var markup: Never { fatalError("Cannot get composite markup of Never") }
-    func render(to renderer: any MarkupRenderer) {}
+    func render(to renderer: some MarkupRenderer) {}
 }
 
 public extension Markup {
     @inlinable
-    func render(to renderer: any MarkupRenderer) {
+    func render(to renderer: some MarkupRenderer) {
         renderer.render(markup)
     }
 }
 
 public extension MarkupRenderer {
     @inlinable
-    func render<M: Markup>(_ markup: M) {
+    func render(_ markup: some Markup) {
         markup.render(to: self)
     }
 }

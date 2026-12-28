@@ -22,7 +22,7 @@ public struct VoidElement<Tag: TagName>: Markup {
     }
 
     @inlinable
-    public func render(to renderer: MarkupRenderer) {
+    public func render(to renderer: some MarkupRenderer) {
         let context = renderer.context
         Tag.renderStart(to: renderer, attributes: attributes, selfClose: context.isXML)
         renderer.context = context

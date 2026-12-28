@@ -30,7 +30,7 @@ public struct Text: Equatable, Markup {
     /// - Parameters:
     ///   - content: The string value to display without localization.
     @_disfavoredOverload
-    public init(_ string: any StringProtocol) {
+    public init(_ string: some StringProtocol) {
         self.storage = .string(String(string))
     }
 
@@ -38,7 +38,7 @@ public struct Text: Equatable, Markup {
     ///
     /// - Parameters:
     ///   - content: A string to display without localization.
-    public init(verbatim string: any StringProtocol) {
+    public init(verbatim string: some StringProtocol) {
         self.storage = .string(String(string))
     }
 
@@ -57,7 +57,7 @@ public struct Text: Equatable, Markup {
         }
     }
 
-    public func render(to renderer: any MarkupRenderer) {
+    public func render(to renderer: some MarkupRenderer) {
         let utf8 = string(for: renderer.context.lang).utf8
         var start = utf8.startIndex
         for current in utf8.indices {
@@ -75,7 +75,7 @@ public struct Text: Equatable, Markup {
                 renderer.renderStaticString("&gt;")
                 start = utf8.index(after: current)
             default:
-                ()
+                break
             }
         }
         if start < utf8.endIndex {

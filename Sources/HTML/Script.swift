@@ -177,7 +177,7 @@ public struct InlineScriptContent: Equatable, ScriptContent {
         self.string = string
     }
 
-    public func render(to renderer: any MarkupRenderer) {
+    public func render(to renderer: some MarkupRenderer) {
         // https://html.spec.whatwg.org/multipage/scripting.html#restrictions-for-contents-of-script-elements
         let comment = "<!--".utf8
         let script = "<script".utf8

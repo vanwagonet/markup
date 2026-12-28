@@ -18,6 +18,24 @@ public enum MarkupBuilder {
         Empty()
     }
 
+    /// Pass a single piece of markup through unmodified.
+    ///
+    /// - Parameters:
+    ///   - content: Markup content for the block.
+    public static func buildBlock<Content: Markup>(_ content: Content) -> Content {
+        content
+    }
+
+    /// Builds markup from combining several markup blocks.
+    ///
+    /// - Parameters:
+    ///   - content: Markup blocks.
+    public static func buildBlock<each Content: Markup>(
+        _ content: repeat each Content
+    ) -> MarkupTuple<repeat each Content> {
+        MarkupTuple(elements: (repeat each content))
+    }
+
     /// Supports markup from `if` statements, with `else if` or `else` blocks, as well as `switch` statements.
     ///
     /// - Parameters:
@@ -61,7 +79,7 @@ public enum MarkupBuilder {
     /// - Parameters:
     ///   - expression: Textual content for the block.
     @_disfavoredOverload
-    public static func buildExpression(_ expression: any StringProtocol) -> Text {
+    public static func buildExpression(_ expression: some StringProtocol) -> Text {
         Text(expression)
     }
 
@@ -69,27 +87,7 @@ public enum MarkupBuilder {
     ///
     /// - Parameters:
     ///   - component: Markup to conditionally include.
-    public static func buildOptional<Content: Markup>(_ component: Content?) -> Content? {
+    public static func buildIf<Content: Markup>(_ component: Content?) -> Content? {
         component
-    }
-
-    /// Builds markup from a initial block content.
-    ///
-    /// - Parameters:
-    ///   - first: Initial content for the block.
-    public static func buildPartialBlock<Content: Markup>(first: Content) -> Content {
-        first
-    }
-
-    /// Builds block markup from combining existing block content to additional markup.
-    ///
-    /// - Parameters:
-    ///   - accumulated: Existing content for the block.
-    ///   - next: Additional content to include in the block.
-    public static func buildPartialBlock<First: Markup, Second: Markup>(
-        accumulated: First,
-        next: Second
-    ) -> Pair<First, Second> {
-        Pair(first: accumulated, second: next)
     }
 }

@@ -8,7 +8,7 @@ public struct Empty: Equatable, Markup {
     }
 
     @inlinable
-    public func render(to renderer: any MarkupRenderer) {
+    public func render(to renderer: some MarkupRenderer) {
         // Nothing to render.
     }
 }

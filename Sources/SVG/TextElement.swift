@@ -60,6 +60,6 @@ extension Element: TextContent where Tag: TextContentTagName {}
 extension Either: TextContent where True: TextContent, False: TextContent {}
 extension Empty: TextContent {}
 extension Optional: TextContent where Wrapped: TextContent {}
-extension Pair: TextContent where First: TextContent, Second: TextContent {}
+extension MarkupTuple: TextContent where repeat each Element: TextContent {}
 extension Text: TextContent {}
 extension VoidElement: TextContent where Tag: TextContentTagName {}

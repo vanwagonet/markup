@@ -13,5 +13,5 @@ extension Element: DescriptiveContent where Tag: DescriptiveContentTagName {}
 extension Either: DescriptiveContent where True: DescriptiveContent, False: DescriptiveContent {}
 extension Empty: DescriptiveContent {}
 extension Optional: DescriptiveContent where Wrapped: DescriptiveContent {}
-extension Pair: DescriptiveContent where First: DescriptiveContent, Second: DescriptiveContent {}
+extension MarkupTuple: DescriptiveContent where repeat each Element: DescriptiveContent {}
 extension VoidElement: DescriptiveContent where Tag: DescriptiveContentTagName {}

@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "Markup",
-    platforms: [ .macOS(.v13), /* .linux */ ],
+    platforms: [ .macOS(.v14), /* .linux */ ],
     products: [
         .library(name: "HTML", targets: [ "HTML" ]),
         .library(name: "Markup", targets: [ "Markup" ]),

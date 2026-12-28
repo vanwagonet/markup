@@ -17,7 +17,7 @@ extension Element: TableContent where Tag: TableContentTagName {}
 extension Either: TableContent where True: TableContent, False: TableContent {}
 extension Empty: TableContent {}
 extension Optional: TableContent where Wrapped: TableContent {}
-extension Pair: TableContent where First: TableContent, Second: TableContent {}
+extension MarkupTuple: TableContent where repeat each Element: TableContent {}
 extension VoidElement: TableContent where Tag: TableContentTagName {}
 
 extension Tags.caption: TableContentTagName {}

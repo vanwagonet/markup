@@ -73,7 +73,7 @@ public struct StyleContent: Markup {
         self.content = content
     }
 
-    public func render(to renderer: any MarkupRenderer) {
+    public func render(to renderer: some MarkupRenderer) {
         let utf8 = content.utf8
         var start = utf8.startIndex
         for current in utf8.indices {

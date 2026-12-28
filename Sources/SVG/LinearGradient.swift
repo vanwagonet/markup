@@ -30,5 +30,5 @@ extension Element: GradientContent where Tag: GradientContentTagName {}
 extension Either: GradientContent where True: GradientContent, False: GradientContent {}
 extension Empty: GradientContent {}
 extension Optional: GradientContent where Wrapped: GradientContent {}
-extension Pair: GradientContent where First: GradientContent, Second: GradientContent {}
+extension MarkupTuple: GradientContent where repeat each Element: GradientContent {}
 extension VoidElement: GradientContent where Tag: GradientContentTagName {}

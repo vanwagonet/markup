@@ -17,7 +17,7 @@ extension Element: RowContent where Tag: RowTagName {}
 extension Either: RowContent where True: RowContent, False: RowContent {}
 extension Empty: RowContent {}
 extension Optional: RowContent where Wrapped: RowContent {}
-extension Pair: RowContent where First: RowContent, Second: RowContent {}
+extension MarkupTuple: RowContent where repeat each Element: RowContent {}
 extension VoidElement: RowContent where Tag: RowTagName {}
 
 extension Tags.td: RowTagName {}

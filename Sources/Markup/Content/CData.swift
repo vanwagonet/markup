@@ -12,7 +12,7 @@ public struct CData: Equatable, Markup {
         self.string = data
     }
 
-    public func render(to renderer: any MarkupRenderer) {
+    public func render(to renderer: some MarkupRenderer) {
         renderer.renderStaticString("<![CDATA[")
         let end = "]]>".utf8
 

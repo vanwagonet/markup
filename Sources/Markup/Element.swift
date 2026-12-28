@@ -45,7 +45,7 @@ public struct Element<Tag: TagName, Children: Markup>: Markup {
     }
 
     @inlinable
-    public func render(to renderer: MarkupRenderer) {
+    public func render(to renderer: some MarkupRenderer) {
         let context = renderer.context
         if context.isXML, Children.self == Empty.self {
             Tag.renderStart(to: renderer, attributes: attributes, selfClose: true)
