@@ -15,7 +15,7 @@ public extension Attribute<Tags.iframe> {
     ///   - policy: The policy to apply.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe#allow)
-    @inlinable static func allow(_ policy: any StringProtocol) -> Self {
+    @inlinable static func allow(_ policy: some StringProtocol) -> Self {
         Self("allow", value: Text(verbatim: policy))
     }
 
@@ -45,7 +45,7 @@ public extension Attribute<Tags.iframe> {
     ///   - name: The iframs name.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe#name)
-    @inlinable static func name(_ name: any StringProtocol) -> Self {
+    @inlinable static func name(_ name: some StringProtocol) -> Self {
         Self("name", value: Text(verbatim: name))
     }
 
@@ -65,7 +65,7 @@ public extension Attribute<Tags.iframe> {
     ///   - policy: The sandbox policy.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe#sandbox)
-    @inlinable static func sandbox(_ policy: any StringProtocol) -> Self {
+    @inlinable static func sandbox(_ policy: some StringProtocol) -> Self {
         Self("sandbox", value: Text(verbatim: policy))
     }
 
@@ -75,7 +75,7 @@ public extension Attribute<Tags.iframe> {
     ///   - src: The url string.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe#src)
-    @inlinable static func src(_ src: any StringProtocol) -> Self {
+    @inlinable static func src(_ src: some StringProtocol) -> Self {
         Self("src", value: Text(verbatim: src))
     }
 

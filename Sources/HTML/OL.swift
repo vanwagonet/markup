@@ -22,7 +22,7 @@ public extension Attribute<Tags.ol> {
     ///   - start: The first number value for the list.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ol#start)
-    @inlinable static func start(_ value: any BinaryInteger) -> Self {
+    @inlinable static func start(_ value:some BinaryInteger) -> Self {
         Self("start", value: Text(verbatim: String(value)))
     }
 

@@ -79,7 +79,7 @@ public extension Attribute<Tags.script> {
     /// This attribute contains inline metadata that a user agent can use to verify that a fetched resource has been delivered without unexpected manipulation.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script#integrity]
-    @inlinable static func integrity(_ value: any StringProtocol) -> Self {
+    @inlinable static func integrity(_ value: some StringProtocol) -> Self {
         Self("integrity", value: Text(verbatim: value))
     }
 
@@ -93,7 +93,7 @@ public extension Attribute<Tags.script> {
     /// A cryptographic nonce (number used once) to allow scripts in a script-src Content-Security-Policy
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script#nonce]
-    @inlinable static func nonce(_ value: any StringProtocol) -> Self {
+    @inlinable static func nonce(_ value: some StringProtocol) -> Self {
         Self("nonce", value: Text(verbatim: value))
     }
 
@@ -113,7 +113,7 @@ public extension Attribute<Tags.script> {
     ///   - src: The URI of an external script.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script#src)
-    @inlinable static func src(_ src: any StringProtocol) -> Self {
+    @inlinable static func src(_ src: some StringProtocol) -> Self {
         Self("src", value: Text(verbatim: src))
     }
 
@@ -133,7 +133,7 @@ public extension Attribute<Tags.script> {
     ///   - mime: The string mime type for the resource.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type)
-    @inlinable static func type(_ mime: any StringProtocol) -> Self {
+    @inlinable static func type(_ mime: some StringProtocol) -> Self {
         Self("type", value: Text(verbatim: mime))
     }
 }

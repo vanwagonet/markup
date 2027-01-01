@@ -18,8 +18,8 @@ extension Tags.title: AnimationOrDescriptiveContentTagName {}
 extension Array: AnimationOrDescriptiveContent where Element: AnimationOrDescriptiveContent {}
 extension Comment: AnimationOrDescriptiveContent {}
 extension Element: AnimationOrDescriptiveContent where Tag: AnimationOrDescriptiveContentTagName {}
-extension Either: AnimationOrDescriptiveContent where True: AnimationOrDescriptiveContent, False: AnimationOrDescriptiveContent {}
 extension Empty: AnimationOrDescriptiveContent {}
+extension MarkupBranch: AnimationOrDescriptiveContent where One: AnimationOrDescriptiveContent, Two: AnimationOrDescriptiveContent {}
+extension MarkupPack: AnimationOrDescriptiveContent where repeat each Element: AnimationOrDescriptiveContent {}
 extension Optional: AnimationOrDescriptiveContent where Wrapped: AnimationOrDescriptiveContent {}
-extension MarkupTuple: AnimationOrDescriptiveContent where repeat each Element: AnimationOrDescriptiveContent {}
 extension VoidElement: AnimationOrDescriptiveContent where Tag: AnimationOrDescriptiveContentTagName {}

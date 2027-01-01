@@ -92,7 +92,7 @@ public extension Attribute<Tags.img> {
     ///   - sizes: The list of source sizes, each a string of the format (media query) size. ie: `"(max-width: 600px) 480px"`.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img#sizes)
-    @inlinable static func sizes<S>(_ sizes: S) -> Self where S: Sequence, S.Element: StringProtocol {
+    @inlinable static func sizes(_ sizes: some Sequence<some StringProtocol>) -> Self {
         Self("sizes", value: Text(verbatim: sizes.joined(separator: ", ")))
     }
 
@@ -102,7 +102,7 @@ public extension Attribute<Tags.img> {
     ///   - src: The url string for the image content.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img#src)
-    @inlinable static func src(_ src: any StringProtocol) -> Self {
+    @inlinable static func src(_ src: some StringProtocol) -> Self {
         Self("src", value: Text(verbatim: src))
     }
 
@@ -122,7 +122,7 @@ public extension Attribute<Tags.img> {
     ///   - hash: The partial URL string,  starting with `#`.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img#usemap)
-    @inlinable static func useMap(_ hash: any StringProtocol) -> Self {
+    @inlinable static func useMap(_ hash: some StringProtocol) -> Self {
         Self("usemap", value: Text(verbatim: hash))
     }
 

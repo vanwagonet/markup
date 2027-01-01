@@ -33,10 +33,10 @@ public protocol OptGroupTagName: TagName {}
 extension Array: OptGroupContent where Element: OptGroupContent {}
 extension Comment: OptGroupContent {}
 extension Element: OptGroupContent where Tag: OptGroupTagName {}
-extension Either: OptGroupContent where True: OptGroupContent, False: OptGroupContent {}
 extension Empty: OptGroupContent {}
 extension Optional: OptGroupContent where Wrapped: OptGroupContent {}
-extension MarkupTuple: OptGroupContent where repeat each Element: OptGroupContent {}
+extension MarkupBranch: OptGroupContent where One: OptGroupContent, Two: OptGroupContent {}
+extension MarkupPack: OptGroupContent where repeat each Element: OptGroupContent {}
 extension VoidElement: OptGroupContent where Tag: OptGroupTagName {}
 
 extension Tags.option: OptGroupTagName {}

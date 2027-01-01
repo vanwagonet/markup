@@ -15,7 +15,7 @@ public extension Attribute<Tags.label> {
     ///   - id: The id for the control this labels.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label#for)
-    @inlinable static func `for`(_ id: any StringProtocol) -> Self {
+    @inlinable static func `for`(_ id: some StringProtocol) -> Self {
         Self("for", value: Text(verbatim: id))
     }
 }

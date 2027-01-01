@@ -22,7 +22,7 @@ public extension Attribute where Tag: SVGTagName {
     ///   - classes: The list of class names.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/class)
-    @inlinable static func `class`<S>(_ classes: S) -> Self where S: Sequence, S.Element: StringProtocol {
+    @inlinable static func `class`(_ classes: some Sequence<some StringProtocol>) -> Self {
         Self("class", value: Text(verbatim: classes.joined(separator: " ")))
     }
 
@@ -34,7 +34,7 @@ public extension Attribute where Tag: SVGTagName {
     ///   - value: The string value.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/data-*)
-    @inlinable static func data(_ name: any StringProtocol, value: any StringProtocol) -> Self {
+    @inlinable static func data(_ name: some StringProtocol, value: some StringProtocol) -> Self {
         Self("data-\(name)", value: Text(verbatim: value))
     }
 
@@ -44,7 +44,7 @@ public extension Attribute where Tag: SVGTagName {
     ///   - id: An identifier for this element.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/id)
-    @inlinable static func id(_ id: any StringProtocol) -> Self {
+    @inlinable static func id(_ id: some StringProtocol) -> Self {
         Self("id", value: Text(verbatim: id))
     }
 
@@ -55,7 +55,7 @@ public extension Attribute where Tag: SVGTagName {
     ///     [RFC 5646: Tags for Identifying Languages (also known as BCP 47)](https://datatracker.ietf.org/doc/html/rfc5646).
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/lang)
-    @inlinable static func lang(_ language: any StringProtocol) -> Self {
+    @inlinable static func lang(_ language: some StringProtocol) -> Self {
         Self("lang", value: Text(verbatim: language))
     }
 
@@ -65,7 +65,7 @@ public extension Attribute where Tag: SVGTagName {
     ///   - css: A string of css to apply to this element.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/style)
-    @inlinable static func style(_ css: any StringProtocol) -> Self {
+    @inlinable static func style(_ css: some StringProtocol) -> Self {
         Self("style", value: Text(verbatim: css))
     }
 
@@ -75,7 +75,7 @@ public extension Attribute where Tag: SVGTagName {
     ///   - index: The tab index.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/tabindex)
-    @inlinable static func tabIndex(_ index: any BinaryInteger) -> Self {
+    @inlinable static func tabIndex(_ index:some BinaryInteger) -> Self {
         Self("tabindex", value: Text(verbatim: String(index)))
     }
 }

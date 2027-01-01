@@ -41,7 +41,7 @@ public extension Attribute<Tags.option> {
     ///   - value: The text value for this option.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/option#value)
-    @inlinable static func value(_ value: any StringProtocol) -> Self {
+    @inlinable static func value(_ value: some StringProtocol) -> Self {
         Self("value", value: Text(verbatim: value))
     }
 }

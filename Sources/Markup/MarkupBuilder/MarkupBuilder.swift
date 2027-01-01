@@ -9,7 +9,7 @@ public enum MarkupBuilder {
     ///
     /// - Parameters:
     ///   - expression: Markup content for the block.
-    public static func buildArray<Content: Markup>(_ components: [Content]) -> [Content] {
+    public static func buildArray<Content: Markup>(_ components: consuming [Content]) -> [Content] {
         components
     }
 
@@ -22,7 +22,7 @@ public enum MarkupBuilder {
     ///
     /// - Parameters:
     ///   - content: Markup content for the block.
-    public static func buildBlock<Content: Markup>(_ content: Content) -> Content {
+    public static func buildBlock<Content: Markup>(_ content: consuming Content) -> Content {
         content
     }
 
@@ -31,36 +31,36 @@ public enum MarkupBuilder {
     /// - Parameters:
     ///   - content: Markup blocks.
     public static func buildBlock<each Content: Markup>(
-        _ content: repeat each Content
-    ) -> MarkupTuple<repeat each Content> {
-        MarkupTuple(elements: (repeat each content))
+        _ content: repeat consuming each Content
+    ) -> MarkupPack<repeat each Content> {
+        MarkupPack(elements: (repeat each content))
     }
 
     /// Supports markup from `if` statements, with `else if` or `else` blocks, as well as `switch` statements.
     ///
     /// - Parameters:
     ///   - first: Markup in the `if` or first `case` branch to conditionally include.
-    public static func buildEither<TrueContent: Markup, FalseContent: Markup>(
-        first component: TrueContent
-    ) -> Either<TrueContent, FalseContent> {
-        Either<TrueContent, FalseContent>.first(component)
+    public static func buildEither<One: Markup, Two: Markup>(
+        first component: consuming One
+    ) -> MarkupBranch<One, Two> {
+        MarkupBranch<One, Two>.one(component)
     }
 
     /// Supports markup from `if` statements, with `else if` or `else` blocks, as well as `switch` statements.
     ///
     /// - Parameters:
     ///   - second: Markup in an `else if`, `else` or subsequent `case` branch to conditionally include.
-    public static func buildEither<TrueContent: Markup, FalseContent: Markup>(
-        second component: FalseContent
-    ) -> Either<TrueContent, FalseContent> {
-        Either<TrueContent, FalseContent>.second(component)
+    public static func buildEither<One: Markup, Two: Markup>(
+        second component: consuming Two
+    ) -> MarkupBranch<One, Two> {
+        MarkupBranch<One, Two>.two(component)
     }
 
     /// Supports markup in nested block context.
     ///
     /// - Parameters:
     ///   - expression: Markup content for the block.
-    public static func buildExpression<Content: Markup>(_ expression: Content) -> Content {
+    public static func buildExpression<Content: Markup>(_ expression: consuming Content) -> Content {
         expression
     }
 
@@ -69,7 +69,7 @@ public enum MarkupBuilder {
     ///
     /// - Parameters:
     ///   - expression: Localized key for the textual content for the block.
-    public static func buildExpression(_ expression: String.LocalizationValue) -> Text {
+    public static func buildExpression(_ expression: consuming String.LocalizationValue) -> Text {
         Text(expression)
     }
     #endif
@@ -79,7 +79,7 @@ public enum MarkupBuilder {
     /// - Parameters:
     ///   - expression: Textual content for the block.
     @_disfavoredOverload
-    public static func buildExpression(_ expression: some StringProtocol) -> Text {
+    public static func buildExpression(_ expression: consuming some StringProtocol) -> Text {
         Text(expression)
     }
 
@@ -87,7 +87,7 @@ public enum MarkupBuilder {
     ///
     /// - Parameters:
     ///   - component: Markup to conditionally include.
-    public static func buildIf<Content: Markup>(_ component: Content?) -> Content? {
+    public static func buildOptional<Content: Markup>(_ component: consuming Content?) -> Content? {
         component
     }
 }

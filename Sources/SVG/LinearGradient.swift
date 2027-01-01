@@ -27,8 +27,8 @@ extension Tags.stop: GradientContentTagName {}
 extension Array: GradientContent where Element: GradientContent {}
 extension Comment: GradientContent {}
 extension Element: GradientContent where Tag: GradientContentTagName {}
-extension Either: GradientContent where True: GradientContent, False: GradientContent {}
 extension Empty: GradientContent {}
+extension MarkupBranch: GradientContent where One: GradientContent, Two: GradientContent {}
+extension MarkupPack: GradientContent where repeat each Element: GradientContent {}
 extension Optional: GradientContent where Wrapped: GradientContent {}
-extension MarkupTuple: GradientContent where repeat each Element: GradientContent {}
 extension VoidElement: GradientContent where Tag: GradientContentTagName {}

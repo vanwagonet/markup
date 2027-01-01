@@ -25,7 +25,7 @@ public extension Attribute<Tags.input> {
     ///   - mimse: The acceptable mime types.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#accept)
-    @inlinable static func accept<S>(_ mimes: S) -> Self where S: Sequence, S.Element: StringProtocol {
+    @inlinable static func accept(_ mimes: some Sequence<some StringProtocol>) -> Self {
         Self("accept", value: Text(verbatim: mimes.joined(separator: ", ")))
     }
 
@@ -65,7 +65,7 @@ public extension Attribute<Tags.input> {
     ///   - tokens: What kind of auto completion should the browser offer.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#autocomplete)
-    @inlinable static func autoComplete<S>(_ tokens: S) -> Self where S: Sequence, S.Element: StringProtocol {
+    @inlinable static func autoComplete(_ tokens: some Sequence<some StringProtocol>) -> Self {
         Self("autocomplete", value: Text(verbatim: tokens.joined(separator: " ")))
     }
 
@@ -92,7 +92,7 @@ public extension Attribute<Tags.input> {
     ///   - name: The name for the direction value.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#dirname)
-    @inlinable static func dirName(_ name: any StringProtocol) -> Self {
+    @inlinable static func dirName(_ name: some StringProtocol) -> Self {
         Self("dirname", value: Text(verbatim: name))
     }
 
@@ -109,7 +109,7 @@ public extension Attribute<Tags.input> {
     ///   - id: The id matching the form this is part of.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#form)
-    @inlinable static func form(_ id: any StringProtocol) -> Self {
+    @inlinable static func form(_ id: some StringProtocol) -> Self {
         Self("form", value: Text(verbatim: id))
     }
 
@@ -119,7 +119,7 @@ public extension Attribute<Tags.input> {
     ///   - url: The URL string for the form action.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formaction)
-    @inlinable static func formAction(_ url: any StringProtocol) -> Self {
+    @inlinable static func formAction(_ url: some StringProtocol) -> Self {
         Self("formaction", value: Text(verbatim: url))
     }
 
@@ -166,7 +166,7 @@ public extension Attribute<Tags.input> {
     ///   - target: A tab, window, or `iframe` name.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formtarget)
-    @inlinable static func formTarget(_ target: any StringProtocol) -> Self {
+    @inlinable static func formTarget(_ target: some StringProtocol) -> Self {
         Self("formtarget", value: Text(verbatim: target))
     }
 
@@ -186,7 +186,7 @@ public extension Attribute<Tags.input> {
     ///   - id: The id of the datalist element with suggestions.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#list)
-    @inlinable static func list(_ id: any StringProtocol) -> Self {
+    @inlinable static func list(_ id: some StringProtocol) -> Self {
         Self("list", value: Text(verbatim: id))
     }
 
@@ -243,7 +243,7 @@ public extension Attribute<Tags.input> {
     ///   - name: The name to use for the accompanying value.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#name)
-    @inlinable static func name(_ name: any StringProtocol) -> Self {
+    @inlinable static func name(_ name: some StringProtocol) -> Self {
         Self("name", value: Text(verbatim: name))
     }
 
@@ -253,7 +253,7 @@ public extension Attribute<Tags.input> {
     ///   - expression: The regular expression the value must match.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#pattern)
-    @inlinable static func pattern(_ expression: any StringProtocol) -> Self {
+    @inlinable static func pattern(_ expression: some StringProtocol) -> Self {
         Self("pattern", value: Text(verbatim: expression))
     }
 
@@ -273,7 +273,7 @@ public extension Attribute<Tags.input> {
     ///   - id: The ID of the popover element to control.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#popovertarget)
-    @inlinable static func popoverTarget(_ id: any StringProtocol) -> Self {
+    @inlinable static func popoverTarget(_ id: some StringProtocol) -> Self {
         Self("popovertarget", value: Text(verbatim: id))
     }
 
@@ -317,7 +317,7 @@ public extension Attribute<Tags.input> {
     ///   - url: The url of the image to display.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#src)
-    @inlinable static func src(_ url: any StringProtocol) -> Self {
+    @inlinable static func src(_ url: some StringProtocol) -> Self {
         Self("src", value: Text(verbatim: url))
     }
 

@@ -69,7 +69,7 @@ public extension Attribute where Tag: HTMLTagName {
     ///   - classes: The list of class names.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/class)
-    @inlinable static func `class`<S>(_ classes: S) -> Self where S: Sequence, S.Element: StringProtocol {
+    @inlinable static func `class`(_ classes: some Sequence<some StringProtocol>) -> Self {
         Self("class", value: Text(verbatim: classes.joined(separator: " ")))
     }
 
@@ -91,7 +91,7 @@ public extension Attribute where Tag: HTMLTagName {
     ///   - value: The string value.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/data-*)
-    @inlinable static func data(_ name: any StringProtocol, value: any StringProtocol) -> Self {
+    @inlinable static func data(_ name: some StringProtocol, value: some StringProtocol) -> Self {
         Self("data-\(name)", value: Text(verbatim: value))
     }
 
@@ -121,7 +121,7 @@ public extension Attribute where Tag: HTMLTagName {
     ///   - id: An identifier for this observed element.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/elementtiming)
-    @inlinable static func elementTiming(_ id: any StringProtocol) -> Self {
+    @inlinable static func elementTiming(_ id: some StringProtocol) -> Self {
         Self("elementtiming", value: Text(verbatim: id))
     }
 
@@ -151,7 +151,7 @@ public extension Attribute where Tag: HTMLTagName {
     ///   - parts: The list of part names or mappings.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/exportparts)
-    @inlinable static func exportParts<S>(_ parts: S) -> Self where S: Sequence, S.Element: StringProtocol {
+    @inlinable static func exportParts(_ parts: some Sequence<some StringProtocol>) -> Self {
         Self("exportparts", value: Text(verbatim: parts.joined(separator: ",")))
     }
 
@@ -168,7 +168,7 @@ public extension Attribute where Tag: HTMLTagName {
     ///   - id: An identifier for this element.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id)
-    @inlinable static func id(_ id: any StringProtocol) -> Self {
+    @inlinable static func id(_ id: some StringProtocol) -> Self {
         Self("id", value: Text(verbatim: id))
     }
 
@@ -195,7 +195,7 @@ public extension Attribute where Tag: HTMLTagName {
     ///   - name: A custom element name.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/is)
-    @inlinable static func `is`(_ name: any StringProtocol) -> Self {
+    @inlinable static func `is`(_ name: some StringProtocol) -> Self {
         Self("is", value: Text(verbatim: name))
     }
 
@@ -207,7 +207,7 @@ public extension Attribute where Tag: HTMLTagName {
     ///     [RFC 5646: Tags for Identifying Languages (also known as BCP 47)](https://datatracker.ietf.org/doc/html/rfc5646).
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/lang)
-    @inlinable static func lang(_ language: any StringProtocol) -> Self {
+    @inlinable static func lang(_ language: some StringProtocol) -> Self {
         Self("lang", value: Text(verbatim: language))
     }
 
@@ -217,7 +217,7 @@ public extension Attribute where Tag: HTMLTagName {
     ///   - hash: The hash associated with the content.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/nonce)
-    @inlinable static func nonce(_ hash: any StringProtocol) -> Self {
+    @inlinable static func nonce(_ hash: some StringProtocol) -> Self {
         Self("nonce", value: Text(verbatim: hash))
     }
 
@@ -237,7 +237,7 @@ public extension Attribute where Tag: HTMLTagName {
     ///   - parts: The list of part names.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/part)
-    @inlinable static func part<S>(_ parts: S) -> Self where S: Sequence, S.Element: StringProtocol {
+    @inlinable static func part(_ parts: some Sequence<some StringProtocol>) -> Self {
         Self("part", value: Text(verbatim: parts.joined(separator: " ")))
     }
 
@@ -255,7 +255,7 @@ public extension Attribute where Tag: HTMLTagName {
     ///   - name: A slot name.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/slot)
-    @inlinable static func slot(_ name: any StringProtocol) -> Self {
+    @inlinable static func slot(_ name: some StringProtocol) -> Self {
         Self("slot", value: Text(verbatim: name))
     }
 
@@ -275,7 +275,7 @@ public extension Attribute where Tag: HTMLTagName {
     ///   - css: A string of css to apply to this element.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/style)
-    @inlinable static func style(_ css: any StringProtocol) -> Self {
+    @inlinable static func style(_ css: some StringProtocol) -> Self {
         Self("style", value: Text(verbatim: css))
     }
 
@@ -286,7 +286,7 @@ public extension Attribute where Tag: HTMLTagName {
     ///   - index: The tab index.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/tabindex)
-    @inlinable static func tabIndex(_ index: any BinaryInteger) -> Self {
+    @inlinable static func tabIndex(_ index: some BinaryInteger) -> Self {
         Self("tabindex", value: Text(verbatim: String(index)))
     }
 

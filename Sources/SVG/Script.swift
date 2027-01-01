@@ -25,7 +25,7 @@ public extension Attribute<Tags.script> {
     ///   - mime: The string mime type for the resource.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/type)
-    @inlinable static func type(_ mime: any StringProtocol) -> Self {
+    @inlinable static func type(_ mime: some StringProtocol) -> Self {
         Self("type", value: Text(verbatim: mime))
     }
 }

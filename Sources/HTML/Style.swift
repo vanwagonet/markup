@@ -53,7 +53,7 @@ public extension Attribute<Tags.style> {
     ///   - query: The media query for these styles.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/style#media)
-    @inlinable static func media(_ query: any StringProtocol) -> Self {
+    @inlinable static func media(_ query: some StringProtocol) -> Self {
         Self("media", value: Text(verbatim: query))
     }
 }

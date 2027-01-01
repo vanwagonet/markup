@@ -31,7 +31,7 @@ public extension Attribute<Tags.form> {
     ///   - url: The URL string for the form action.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form#action)
-    @inlinable static func action(_ url: any StringProtocol) -> Self {
+    @inlinable static func action(_ url: some StringProtocol) -> Self {
         Self("action", value: Text(verbatim: url))
     }
 
@@ -68,7 +68,7 @@ public extension Attribute<Tags.form> {
     ///   - name: The name of the form.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form#name)
-    @inlinable static func name(_ name: any StringProtocol) -> Self {
+    @inlinable static func name(_ name: some StringProtocol) -> Self {
         Self("name", value: Text(verbatim: name))
     }
 
@@ -115,7 +115,7 @@ public extension Attribute<Tags.form> {
     ///   - target: A tab, window, or `iframe` name.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form#target)
-    @inlinable static func target(_ target: any StringProtocol) -> Self {
+    @inlinable static func target(_ target: some StringProtocol) -> Self {
         Self("target", value: Text(verbatim: target))
     }
 }

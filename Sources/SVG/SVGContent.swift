@@ -6,9 +6,9 @@ public protocol SVGContent: Markup {}
 extension Array: SVGContent where Element: SVGContent {}
 extension Comment: SVGContent {}
 extension Element: SVGContent where Tag: SVGTagName {}
-extension Either: SVGContent where True: SVGContent, False: SVGContent {}
 extension Empty: SVGContent {}
+extension MarkupBranch: SVGContent where One: SVGContent, Two: SVGContent {}
+extension MarkupPack: SVGContent where repeat each Element: SVGContent {}
 extension Optional: SVGContent where Wrapped: SVGContent {}
-extension MarkupTuple: SVGContent where repeat each Element: SVGContent {}
 extension Text: SVGContent {}
 extension VoidElement: SVGContent where Tag: SVGTagName {}

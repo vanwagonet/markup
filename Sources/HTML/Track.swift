@@ -44,7 +44,7 @@ public extension Attribute<Tags.track> {
     ///   - url: The url string for the vtt content.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/track#src)
-    @inlinable static func src(_ url: any StringProtocol) -> Self {
+    @inlinable static func src(_ url: some StringProtocol) -> Self {
         Self("src", value: Text(verbatim: url))
     }
 
@@ -55,7 +55,7 @@ public extension Attribute<Tags.track> {
     ///     [RFC 5646: Tags for Identifying Languages (also known as BCP 47)](https://datatracker.ietf.org/doc/html/rfc5646).
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/track#srclang)
-    @inlinable static func srcLang(_ language: any StringProtocol) -> Self {
+    @inlinable static func srcLang(_ language: some StringProtocol) -> Self {
         Self("srclang", value: Text(verbatim: language))
     }
 }

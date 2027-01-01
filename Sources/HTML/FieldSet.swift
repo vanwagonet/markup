@@ -25,7 +25,7 @@ public extension Attribute<Tags.fieldset> {
     ///   - id: The id of a `<form>` in the same document.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/fieldset#form)
-    @inlinable static func form(_ id: any StringProtocol) -> Self {
+    @inlinable static func form(_ id: some StringProtocol) -> Self {
         Self("form", value: Text(verbatim: id))
     }
 
@@ -35,7 +35,7 @@ public extension Attribute<Tags.fieldset> {
     ///   - name: The name of the field set.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/fieldset#name)
-    @inlinable static func name(_ name: any StringProtocol) -> Self {
+    @inlinable static func name(_ name: some StringProtocol) -> Self {
         Self("name", value: Text(verbatim: name))
     }
 }

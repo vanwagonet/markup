@@ -51,10 +51,10 @@ extension Array: TSpanContent where Element: TSpanContent {}
 extension CData: TSpanContent {}
 extension Comment: TSpanContent {}
 extension Element: TSpanContent where Tag: TSpanContentTagName {}
-extension Either: TSpanContent where True: TSpanContent, False: TSpanContent {}
 extension Empty: TSpanContent {}
+extension MarkupBranch: TSpanContent where One: TSpanContent, Two: TSpanContent {}
+extension MarkupPack: TSpanContent where repeat each Element: TSpanContent {}
 extension Optional: TSpanContent where Wrapped: TSpanContent {}
-extension MarkupTuple: TSpanContent where repeat each Element: TSpanContent {}
 extension Text: TSpanContent {}
 extension VoidElement: TSpanContent where Tag: TSpanContentTagName {}
 

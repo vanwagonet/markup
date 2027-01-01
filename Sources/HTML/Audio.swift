@@ -63,7 +63,7 @@ public extension Attribute<Tags.audio> {
     ///   - url: The url string for the audio content.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/audio#src)
-    @inlinable static func src(_ url: any StringProtocol) -> Self {
+    @inlinable static func src(_ url: some StringProtocol) -> Self {
         Self("src", value: Text(verbatim: url))
     }
 }

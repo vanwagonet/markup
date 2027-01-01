@@ -24,7 +24,7 @@ public extension Attribute<Tags.output> {
     ///   - ids: The ids.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/output#for)
-    @inlinable static func `for`<S>(_ ids: S) -> Self where S: Sequence, S.Element: StringProtocol {
+    @inlinable static func `for`(_ ids: some Sequence<some StringProtocol>) -> Self {
         Self("for", value: Text(verbatim: ids.joined(separator: " ")))
     }
 
@@ -36,7 +36,7 @@ public extension Attribute<Tags.output> {
     ///   - id: The id matching the form this is part of.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/output#form)
-    @inlinable static func form(_ id: any StringProtocol) -> Self {
+    @inlinable static func form(_ id: some StringProtocol) -> Self {
         Self("form", value: Text(verbatim: id))
     }
 
@@ -46,7 +46,7 @@ public extension Attribute<Tags.output> {
     ///   - name: The element name.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/output#name)
-    @inlinable static func name(_ name: any StringProtocol) -> Self {
+    @inlinable static func name(_ name: some StringProtocol) -> Self {
         Self("name", value: Text(verbatim: name))
     }
 }

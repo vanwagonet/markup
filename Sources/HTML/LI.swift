@@ -15,7 +15,7 @@ public extension Attribute<Tags.li> {
     ///   - value: The 1-based ordinal position of this item.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/li#value)
-    @inlinable static func value(_ value: any BinaryInteger) -> Self {
+    @inlinable static func value(_ value: some BinaryInteger) -> Self {
         Self("value", value: Text(verbatim: String(value)))
     }
 }

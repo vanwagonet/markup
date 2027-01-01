@@ -45,7 +45,7 @@ public extension Attribute<Tags.th> {
     ///   - ids: `<th>` ids corresponding to this header.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/th#headers)
-    @inlinable static func headers<S>(_ ids: S) -> Self where S: Sequence, S.Element: StringProtocol {
+    @inlinable static func headers(_ ids: some Sequence<some StringProtocol>) -> Self {
         Self("headers", value: Text(verbatim: ids.joined(separator: " ")))
     }
 

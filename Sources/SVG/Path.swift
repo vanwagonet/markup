@@ -15,7 +15,7 @@ public extension Attribute<Tags.path> {
     ///   - path: The path for this element.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/d)
-    @inlinable static func d(_ path: any StringProtocol) -> Self {
+    @inlinable static func d(_ path: some StringProtocol) -> Self {
         Self("d", value: Text(verbatim: path))
     }
 }

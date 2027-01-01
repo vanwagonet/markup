@@ -22,7 +22,7 @@ public extension Attribute where Tag: HrefTag {
     ///   - url: The referenced url.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/href)
-    @inlinable static func href(_ url: any StringProtocol) -> Self {
+    @inlinable static func href(_ url: some StringProtocol) -> Self {
         Self("href", value: Text(verbatim: url))
     }
 }

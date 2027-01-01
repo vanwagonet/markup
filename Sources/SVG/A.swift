@@ -32,7 +32,7 @@ public extension Attribute<Tags.a> {
     ///   - lang: The language tag for the target URL.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/a#hreflang)
-    @inlinable static func hrefLang(_ lang: any StringProtocol) -> Self {
+    @inlinable static func hrefLang(_ lang: some StringProtocol) -> Self {
         Self("hreflang", value: Text(verbatim: lang))
     }
 
@@ -52,7 +52,7 @@ public extension Attribute<Tags.a> {
     ///   - urls: The list of URLs to ping.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/a#ping)
-    @inlinable static func ping<S>(_ urls: S) -> Self where S: Sequence, S.Element: StringProtocol {
+    @inlinable static func ping(_ urls: some Sequence<some StringProtocol>) -> Self {
         Self("ping", value: Text(verbatim: urls.joined(separator: " ")))
     }
 
@@ -102,7 +102,7 @@ public extension Attribute<Tags.a> {
     ///   - target: A tab, window, or `iframe` name.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/a#target)
-    @inlinable static func target(_ target: any StringProtocol) -> Self {
+    @inlinable static func target(_ target: some StringProtocol) -> Self {
         Self("target", value: Text(verbatim: target))
     }
 
@@ -112,7 +112,7 @@ public extension Attribute<Tags.a> {
     ///   - mime: A mime-type hint for the linked content.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/a#type)
-    @inlinable static func type(_ mime: any StringProtocol) -> Self {
+    @inlinable static func type(_ mime: some StringProtocol) -> Self {
         Self("type", value: Text(verbatim: mime))
     }
 }

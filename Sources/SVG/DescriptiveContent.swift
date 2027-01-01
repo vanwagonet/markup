@@ -10,8 +10,8 @@ extension Tags.title: DescriptiveContentTagName {}
 extension Array: DescriptiveContent where Element: DescriptiveContent {}
 extension Comment: DescriptiveContent {}
 extension Element: DescriptiveContent where Tag: DescriptiveContentTagName {}
-extension Either: DescriptiveContent where True: DescriptiveContent, False: DescriptiveContent {}
 extension Empty: DescriptiveContent {}
+extension MarkupBranch: DescriptiveContent where One: DescriptiveContent, Two: DescriptiveContent {}
+extension MarkupPack: DescriptiveContent where repeat each Element: DescriptiveContent {}
 extension Optional: DescriptiveContent where Wrapped: DescriptiveContent {}
-extension MarkupTuple: DescriptiveContent where repeat each Element: DescriptiveContent {}
 extension VoidElement: DescriptiveContent where Tag: DescriptiveContentTagName {}

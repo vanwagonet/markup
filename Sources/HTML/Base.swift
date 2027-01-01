@@ -15,7 +15,7 @@ public extension Attribute<Tags.base> {
     ///   - url: The base URL string.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base#href)
-    @inlinable static func href(_ url: any StringProtocol) -> Self {
+    @inlinable static func href(_ url: some StringProtocol) -> Self {
         Self("href", value: Text(verbatim: url))
     }
 
@@ -35,7 +35,7 @@ public extension Attribute<Tags.base> {
     ///   - target: A tab, window, or `iframe` name.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base#target)
-    @inlinable static func target(_ target: any StringProtocol) -> Self {
+    @inlinable static func target(_ target: some StringProtocol) -> Self {
         Self("target", value: Text(verbatim: target))
     }
 }

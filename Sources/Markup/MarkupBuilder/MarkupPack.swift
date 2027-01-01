@@ -1,4 +1,4 @@
-public struct MarkupTuple<each Element: Markup>: Markup {
+public struct MarkupPack<each Element: Markup>: Markup {
     public typealias Content = Never
 
     public let elements: (repeat each Element)
@@ -11,10 +11,10 @@ public struct MarkupTuple<each Element: Markup>: Markup {
     }
 }
 
-extension MarkupTuple: Equatable where repeat each Element: Equatable {
+extension MarkupPack: Equatable where repeat each Element: Equatable {
     public static func ==(
-        lhs: borrowing MarkupTuple<repeat each Element>,
-        rhs: borrowing MarkupTuple<repeat each Element>
+        lhs: borrowing MarkupPack<repeat each Element>,
+        rhs: borrowing MarkupPack<repeat each Element>
     ) -> Bool {
         for isEqual in repeat each lhs.elements == each rhs.elements {
             if !isEqual { return false }

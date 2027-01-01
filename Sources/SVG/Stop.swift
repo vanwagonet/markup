@@ -27,7 +27,7 @@ public extension Attribute<Tags.stop> {
     ///   - color: The gradient stop color.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/stop-color)
-    @inlinable static func stopColor(_ color: any StringProtocol) -> Self {
+    @inlinable static func stopColor(_ color: some StringProtocol) -> Self {
         Self("stop-color", value: Text(verbatim: color))
     }
 
@@ -54,8 +54,8 @@ extension Tags.script: StopContentTagName {}
 extension Array: StopContent where Element: StopContent {}
 extension Comment: StopContent {}
 extension Element: StopContent where Tag: StopContentTagName {}
-extension Either: StopContent where True: StopContent, False: StopContent {}
 extension Empty: StopContent {}
 extension Optional: StopContent where Wrapped: StopContent {}
-extension MarkupTuple: StopContent where repeat each Element: StopContent {}
+extension MarkupBranch: StopContent where One: StopContent, Two: StopContent {}
+extension MarkupPack: StopContent where repeat each Element: StopContent {}
 extension VoidElement: StopContent where Tag: StopContentTagName {}

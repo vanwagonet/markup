@@ -35,7 +35,7 @@ public extension Attribute<Tags.td> {
     ///   - ids: `<th>` ids corresponding to this cell.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/td#headers)
-    @inlinable static func headers<S>(_ ids: S) -> Self where S: Sequence, S.Element: StringProtocol {
+    @inlinable static func headers(_ ids: some Sequence<some StringProtocol>) -> Self {
         Self("headers", value: Text(verbatim: ids.joined(separator: " ")))
     }
 

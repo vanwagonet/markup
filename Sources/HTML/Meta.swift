@@ -25,7 +25,7 @@ public extension Attribute<Tags.meta> {
     ///   - content: The string content.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta#content)
-    @inlinable static func content(_ content: any StringProtocol) -> Self {
+    @inlinable static func content(_ content: some StringProtocol) -> Self {
         Self("content", value: Text(verbatim: content))
     }
 
@@ -37,7 +37,7 @@ public extension Attribute<Tags.meta> {
     ///   - header: The string HTTP header this tag emulates.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta#http-equiv)
-    @inlinable static func httpEquiv(_ header: any StringProtocol) -> Self {
+    @inlinable static func httpEquiv(_ header: some StringProtocol) -> Self {
         Self("http-equiv", value: Text(verbatim: header))
     }
 
@@ -47,7 +47,7 @@ public extension Attribute<Tags.meta> {
     ///   - name: A string name for the document metadata.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta#name)
-    @inlinable static func name(_ name: any StringProtocol) -> Self {
+    @inlinable static func name(_ name: some StringProtocol) -> Self {
         Self("name", value: Text(verbatim: name))
     }
 }

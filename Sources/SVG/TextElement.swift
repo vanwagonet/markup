@@ -57,9 +57,9 @@ extension Array: TextContent where Element: TextContent {}
 extension CData: TextContent {}
 extension Comment: TextContent {}
 extension Element: TextContent where Tag: TextContentTagName {}
-extension Either: TextContent where True: TextContent, False: TextContent {}
 extension Empty: TextContent {}
+extension MarkupBranch: TextContent where One: TextContent, Two: TextContent {}
+extension MarkupPack: TextContent where repeat each Element: TextContent {}
 extension Optional: TextContent where Wrapped: TextContent {}
-extension MarkupTuple: TextContent where repeat each Element: TextContent {}
 extension Text: TextContent {}
 extension VoidElement: TextContent where Tag: TextContentTagName {}

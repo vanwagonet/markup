@@ -70,7 +70,7 @@ public extension Attribute<Tags.video> {
     ///   - url: The url string for the poster image.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video#poster)
-    @inlinable static func poster(_ url: any StringProtocol) -> Self {
+    @inlinable static func poster(_ url: some StringProtocol) -> Self {
         Self("poster", value: Text(verbatim: url))
     }
 
@@ -90,7 +90,7 @@ public extension Attribute<Tags.video> {
     ///   - url: The url string for the video content.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video#src)
-    @inlinable static func src(_ url: any StringProtocol) -> Self {
+    @inlinable static func src(_ url: some StringProtocol) -> Self {
         Self("src", value: Text(verbatim: url))
     }
 

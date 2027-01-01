@@ -25,7 +25,7 @@ public extension Attribute<Tags.source> {
     ///   - query: The media query.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/source#media)
-    @inlinable static func media(_ query: any StringProtocol) -> Self {
+    @inlinable static func media(_ query: some StringProtocol) -> Self {
         Self("media", value: Text(verbatim: query))
     }
 
@@ -45,7 +45,7 @@ public extension Attribute<Tags.source> {
     ///   - sizes: The list of source sizes, each a string of the format (media query) size. ie: `"(max-width: 600px) 480px"`.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/source#sizes)
-    @inlinable static func sizes<S>(_ sizes: S) -> Self where S: Sequence, S.Element: StringProtocol {
+    @inlinable static func sizes(_ sizes: some Sequence<some StringProtocol>) -> Self {
         Self("sizes", value: Text(verbatim: sizes.joined(separator: ", ")))
     }
 
@@ -55,7 +55,7 @@ public extension Attribute<Tags.source> {
     ///   - src: The url string.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/source#src)
-    @inlinable static func src(_ src: any StringProtocol) -> Self {
+    @inlinable static func src(_ src: some StringProtocol) -> Self {
         Self("src", value: Text(verbatim: src))
     }
 
@@ -75,7 +75,7 @@ public extension Attribute<Tags.source> {
     ///   - mime: The mime type.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/source#type)
-    @inlinable static func type(_ mime: any StringProtocol) -> Self {
+    @inlinable static func type(_ mime: some StringProtocol) -> Self {
         Self("type", value: Text(verbatim: mime))
     }
 

@@ -36,7 +36,7 @@ public extension Attribute<Tags.link> {
     ///   - href: The URL string of the resource.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link#href)
-    @inlinable static func href(_ href: any StringProtocol) -> Self {
+    @inlinable static func href(_ href: some StringProtocol) -> Self {
         Self("href", value: Text(verbatim: href))
     }
 
@@ -46,7 +46,7 @@ public extension Attribute<Tags.link> {
     ///   - lang: The language tag for the target URL.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link#hreflang)
-    @inlinable static func hrefLang(_ lang: any StringProtocol) -> Self {
+    @inlinable static func hrefLang(_ lang: some StringProtocol) -> Self {
         Self("hreflang", value: Text(verbatim: lang))
     }
 
@@ -66,7 +66,7 @@ public extension Attribute<Tags.link> {
     ///   - sizes: The list of source sizes, each a string of the format (media query) size. ie: `"(max-width: 600px) 480px"`.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link#imagesizes)
-    @inlinable static func imageSizes<S>(_ sizes: S) -> Self where S: Sequence, S.Element: StringProtocol {
+    @inlinable static func imageSizes(_ sizes: some Sequence<some StringProtocol>) -> Self {
         Self("imagesizes", value: Text(verbatim: sizes.joined(separator: ", ")))
     }
 
@@ -86,7 +86,7 @@ public extension Attribute<Tags.link> {
     ///   - hash: The base64-encoded cryptographic hash.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link#integrity)
-    @inlinable static func integrity(_ hash: any StringProtocol) -> Self {
+    @inlinable static func integrity(_ hash: some StringProtocol) -> Self {
         Self("integrity", value: Text(verbatim: hash))
     }
 
@@ -96,7 +96,7 @@ public extension Attribute<Tags.link> {
     ///   - query: The media query.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link#media)
-    @inlinable static func media(_ query: any StringProtocol) -> Self {
+    @inlinable static func media(_ query: some StringProtocol) -> Self {
         Self("media", value: Text(verbatim: query))
     }
 
@@ -136,7 +136,7 @@ public extension Attribute<Tags.link> {
     ///   - mime: The string mime type for the resource.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link#type)
-    @inlinable static func type(_ mime: any StringProtocol) -> Self {
+    @inlinable static func type(_ mime: some StringProtocol) -> Self {
         Self("type", value: Text(verbatim: mime))
     }
 }

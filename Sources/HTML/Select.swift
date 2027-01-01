@@ -35,7 +35,7 @@ public extension Attribute<Tags.select> {
     ///   - tokens: What kind of auto completion should the browser offer.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#autocomplete)
-    @inlinable static func autoComplete<S>(_ tokens: S) -> Self where S: Sequence, S.Element: StringProtocol {
+    @inlinable static func autoComplete(_ tokens: some Sequence<some StringProtocol>) -> Self {
         Self("autocomplete", value: Text(verbatim: tokens.joined(separator: " ")))
     }
 
@@ -54,7 +54,7 @@ public extension Attribute<Tags.select> {
     ///   - id: The id matching the form this is part of.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#form)
-    @inlinable static func form(_ id: any StringProtocol) -> Self {
+    @inlinable static func form(_ id: some StringProtocol) -> Self {
         Self("form", value: Text(verbatim: id))
     }
 
@@ -71,7 +71,7 @@ public extension Attribute<Tags.select> {
     ///   - name: The name to use for the accompanying value.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#name)
-    @inlinable static func name(_ name: any StringProtocol) -> Self {
+    @inlinable static func name(_ name: some StringProtocol) -> Self {
         Self("name", value: Text(verbatim: name))
     }
 
@@ -99,10 +99,10 @@ public protocol SelectTagName: HTMLTagName {}
 extension Array: SelectContent where Element: SelectContent {}
 extension Comment: SelectContent {}
 extension Element: SelectContent where Tag: SelectTagName {}
-extension Either: SelectContent where True: SelectContent, False: SelectContent {}
 extension Empty: SelectContent {}
 extension Optional: SelectContent where Wrapped: SelectContent {}
-extension MarkupTuple: SelectContent where repeat each Element: SelectContent {}
+extension MarkupBranch: SelectContent where One: SelectContent, Two: SelectContent {}
+extension MarkupPack: SelectContent where repeat each Element: SelectContent {}
 extension VoidElement: SelectContent where Tag: SelectTagName {}
 
 extension Tags.hr: SelectTagName {}

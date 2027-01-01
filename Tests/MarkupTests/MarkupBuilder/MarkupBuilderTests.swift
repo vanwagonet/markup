@@ -28,7 +28,7 @@ struct MarkupBuilderTests {
                 TestEl(.init("1"))
                 TestEl(.init("2"))
             }
-            == MarkupTuple(elements: (TestEl(.init("1")), TestEl(.init("2"))))
+            == MarkupPack(elements: (TestEl(.init("1")), TestEl(.init("2"))))
         )
     }
 
@@ -39,7 +39,7 @@ struct MarkupBuilderTests {
                 TestEl(.init("2"))
                 TestEl(.init("3"))
             }
-            == MarkupTuple(elements: (TestEl(.init("1")), TestEl(.init("2")), TestEl(.init("3"))))
+            == MarkupPack(elements: (TestEl(.init("1")), TestEl(.init("2")), TestEl(.init("3"))))
         )
     }
 
@@ -86,7 +86,7 @@ struct MarkupBuilderTests {
                     TestEl(.init("2"))
                 }
             }
-            == Either<TestEl, TestEl>.first(TestEl(.init("1")))
+            == MarkupBranch<TestEl, TestEl>.one(TestEl(.init("1")))
         )
     }
 
@@ -99,7 +99,7 @@ struct MarkupBuilderTests {
                     TestEl(.init("2"))
                 }
             }
-            == Either<TestEl, TestEl>.second(TestEl(.init("2")))
+            == MarkupBranch<TestEl, TestEl>.two(TestEl(.init("2")))
         )
     }
 
@@ -114,7 +114,7 @@ struct MarkupBuilderTests {
                     TestEl(.init("3"))
                 }
             }
-            == Either<Either<TestEl, TestEl>, TestEl>.second(TestEl(.init("3")))
+            == MarkupBranch<MarkupBranch<TestEl, TestEl>, TestEl>.two(TestEl(.init("3")))
         )
     }
 
@@ -139,7 +139,7 @@ struct MarkupBuilderTests {
                 default: TestEl(.init("2"))
                 }
             }
-            == Either<Either<TestEl, TestEl>, TestEl>.first(.second(TestEl(.init("1"))))
+            == MarkupBranch<MarkupBranch<TestEl, TestEl>, TestEl>.one(.two(TestEl(.init("1"))))
         )
     }
 }

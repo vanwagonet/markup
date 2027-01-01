@@ -22,7 +22,7 @@ public extension Attribute<Tags.button> {
     ///   - id: The id of a `<form>` in the same document.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button#form)
-    @inlinable static func form(_ id: any StringProtocol) -> Self {
+    @inlinable static func form(_ id: some StringProtocol) -> Self {
         Self("form", value: Text(verbatim: id))
     }
 
@@ -32,7 +32,7 @@ public extension Attribute<Tags.button> {
     ///   - url: The URL string for the form action.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button#formaction)
-    @inlinable static func formAction(_ url: any StringProtocol) -> Self {
+    @inlinable static func formAction(_ url: some StringProtocol) -> Self {
         Self("formaction", value: Text(verbatim: url))
     }
 
@@ -79,7 +79,7 @@ public extension Attribute<Tags.button> {
     ///   - target: A tab, window, or `iframe` name.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button#formtarget)
-    @inlinable static func formTarget(_ target: any StringProtocol) -> Self {
+    @inlinable static func formTarget(_ target: some StringProtocol) -> Self {
         Self("formtarget", value: Text(verbatim: target))
     }
 
@@ -89,7 +89,7 @@ public extension Attribute<Tags.button> {
     ///   - name: The name of the button.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button#name)
-    @inlinable static func name(_ name: any StringProtocol) -> Self {
+    @inlinable static func name(_ name: some StringProtocol) -> Self {
         Self("name", value: Text(verbatim: name))
     }
 
@@ -99,7 +99,7 @@ public extension Attribute<Tags.button> {
     ///   - id: The ID of the popover element to control.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button#popovertarget)
-    @inlinable static func popoverTarget(_ id: any StringProtocol) -> Self {
+    @inlinable static func popoverTarget(_ id: some StringProtocol) -> Self {
         Self("popovertarget", value: Text(verbatim: id))
     }
 
@@ -129,7 +129,7 @@ public extension Attribute<Tags.button> {
     ///   - value: The value of the button.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button#value)
-    @inlinable static func value(_ value: any StringProtocol) -> Self {
+    @inlinable static func value(_ value: some StringProtocol) -> Self {
         Self("value", value: Text(verbatim: value))
     }
 }

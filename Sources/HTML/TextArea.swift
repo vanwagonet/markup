@@ -35,7 +35,7 @@ public extension Attribute<Tags.textarea> {
     ///   - tokens: What kind of auto completion should the browser offer.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#autocomplete)
-    @inlinable static func autoComplete<S>(_ tokens: S) -> Self where S: Sequence, S.Element: StringProtocol {
+    @inlinable static func autoComplete(_ tokens: some Sequence<some StringProtocol>) -> Self {
         Self("autocomplete", value: Text(verbatim: tokens.joined(separator: " ")))
     }
 
@@ -55,7 +55,7 @@ public extension Attribute<Tags.textarea> {
     ///   - name: The name for the direction value.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#dirname)
-    @inlinable static func dirName(_ name: any StringProtocol) -> Self {
+    @inlinable static func dirName(_ name: some StringProtocol) -> Self {
         Self("dirname", value: Text(verbatim: name))
     }
 
@@ -72,7 +72,7 @@ public extension Attribute<Tags.textarea> {
     ///   - id: The id matching the form this is part of.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#form)
-    @inlinable static func form(_ id: any StringProtocol) -> Self {
+    @inlinable static func form(_ id: some StringProtocol) -> Self {
         Self("form", value: Text(verbatim: id))
     }
 
@@ -102,7 +102,7 @@ public extension Attribute<Tags.textarea> {
     ///   - name: The name to use for the accompanying value.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#name)
-    @inlinable static func name(_ name: any StringProtocol) -> Self {
+    @inlinable static func name(_ name: some StringProtocol) -> Self {
         Self("name", value: Text(verbatim: name))
     }
 

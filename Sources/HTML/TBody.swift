@@ -14,10 +14,10 @@ public protocol TableSectionContentTagName: HTMLTagName {}
 extension Array: TableSectionContent where Element: TableSectionContent {}
 extension Comment: TableSectionContent {}
 extension Element: TableSectionContent where Tag: TableSectionContentTagName {}
-extension Either: TableSectionContent where True: TableSectionContent, False: TableSectionContent {}
 extension Empty: TableSectionContent {}
 extension Optional: TableSectionContent where Wrapped: TableSectionContent {}
-extension MarkupTuple: TableSectionContent where repeat each Element: TableSectionContent {}
+extension MarkupBranch: TableSectionContent where One: TableSectionContent, Two: TableSectionContent {}
+extension MarkupPack: TableSectionContent where repeat each Element: TableSectionContent {}
 extension VoidElement: TableSectionContent where Tag: TableSectionContentTagName {}
 
 extension Tags.tr: TableSectionContentTagName {}

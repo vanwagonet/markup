@@ -18,7 +18,7 @@ public extension Attribute<Tags.del> {
     ///   - url: The url string for the source.
     ///
     /// [MDN Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/del#cite)
-    @inlinable static func cite(_ url: any StringProtocol) -> Self {
+    @inlinable static func cite(_ url: some StringProtocol) -> Self {
         Self("cite", value: Text(verbatim: url))
     }
 
